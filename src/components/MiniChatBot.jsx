@@ -1,77 +1,86 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// ── Smart Response Engine — Only Abid's Info ─────────────────────────────────
+// ── Smart Response Engine — Abid's Real Portfolio Data ────────────────────────
 const getBotResponse = (msg) => {
   const m = msg.toLowerCase().trim();
 
-  // Greetings
+  // ── Greetings ─────────────────────────────────────────────────────────────
   if (/^(hi|hello|hey|howdy|jarvis|good\s*(morning|evening|night|afternoon))/i.test(m))
-    return 'Hello! I\'m J.A.R.V.I.S — Abid Shaikh\'s personal AI assistant. Ask me anything about Abid! 🤖';
+    return "Hello! I'm J.A.R.V.I.S 🤖 — Abid Shaikh's personal AI assistant. Ask me about his skills, projects, or how to hire him!";
 
-  // About the bot
+  // ── About the bot ──────────────────────────────────────────────────────────
   if (/(who are you|what are you|your name|introduce yourself)/i.test(m))
-    return 'I\'m J.A.R.V.I.S — Just A Rather Very Intelligent System, created exclusively for Abid Shaikh\'s portfolio.';
+    return "I'm J.A.R.V.I.S — Just A Rather Very Intelligent System, built exclusively for Abid Shaikh's portfolio. I only answer questions about Abid. 🤖";
 
-  // About Abid
+  // ── About Abid ─────────────────────────────────────────────────────────────
   if (/(who is abid|about abid|tell.*abid|abid shaikh)/i.test(m))
-    return 'Abid Shaikh is an MCA student, Full Stack Developer & AI Engineer based in India. He builds powerful web apps and AI solutions. 🇮🇳';
+    return "Abid Shaikh is an MCA student, Full Stack Developer & AI Engineer based in Kopargaon, near Shirdi, Maharashtra 🇮🇳. He builds powerful web apps and AI-driven solutions, and is actively looking for full-time roles, freelance projects & internships.";
 
-  // Skills
-  if (/(skill|tech|stack|technolog|language|framework|know|expertise)/i.test(m))
-    return 'Abid\'s skills: React, Node.js, Python, JavaScript, Tailwind CSS, SQL, REST APIs & Machine Learning. 💻';
+  // ── His Skills ─────────────────────────────────────────────────────────────
+  if (/(his skill|skill|tech|stack|technolog|language|framework|know|expertise)/i.test(m))
+    return `Abid's Technical Skills 💻:\n\n🔹 HTML5 — 90%\n🔹 CSS3 / Bootstrap — 85%\n🔹 JavaScript (ES6+) — 85%\n🔹 AngularJS — 80%\n🔹 Python — 75%\n🔹 Node.js — 70%\n🔹 SQL & Databases — 80%\n🔹 REST APIs — 85%\n🔹 Git & GitHub — 85%\n🔹 Responsive Design — 90%`;
 
-  // Projects
-  if (/(project|portfolio|built|created|made|work)/i.test(m))
-    return 'Abid has built: 🔹 Boansense AI — an AI productivity app\n🔹 Shirdi Tourism Management System — a full stack tourism platform.';
+  // ── His Projects ───────────────────────────────────────────────────────────
+  if (/(his project|project|portfolio|built|created|made|work)/i.test(m))
+    return `Abid's Projects 🚀:\n\n1️⃣ Boansense AI — An AI-powered conversational platform using Google Gemini API. Built with React & Node.js for intelligent, context-aware responses.\n\n2️⃣ Shirdi Tourism Management System — A full-stack tourism platform with tourist & pilgrim registration, darshan booking, smart queue system with token/time-slot scheduling. Tech: HTML, CSS, JS, AngularJS, SQL.`;
 
-  // Boansense
+  // ── Boansense ──────────────────────────────────────────────────────────────
   if (/(boansense)/i.test(m))
-    return 'Boansense AI is Abid\'s flagship AI project — an intelligent productivity application powered by machine learning. 🧠';
+    return "Boansense AI is Abid's flagship AI project — an intelligent conversational platform powered by Google Gemini API. Built with React & Node.js, it delivers context-aware responses to boost productivity. 🧠";
 
-  // Shirdi Tourism
-  if (/(shirdi|tourism|darshan)/i.test(m))
-    return 'Shirdi Tourism System is a full stack platform covering tourist registration, darshan booking & accommodation management. 🕌';
+  // ── Shirdi Tourism ─────────────────────────────────────────────────────────
+  if (/(shirdi|tourism|darshan|pilgrim)/i.test(m))
+    return "Shirdi Tourism Management System is a full-stack platform with tourist & pilgrim registration, darshan booking, accommodation management & a smart Queue System using token/time-slot scheduling to minimize wait times. Tech: HTML, CSS, JS, AngularJS, SQL. 🕌";
 
-  // Education
-  if (/(education|degree|mca|study|college|university|qualification)/i.test(m))
-    return 'Abid is pursuing his Master of Computer Applications (MCA) degree, combining academics with real-world projects. 🎓';
+  // ── Hire Abid ──────────────────────────────────────────────────────────────
+  if (/(hire abid|hire me|why hire|recruit|should.*hire|reason.*hire)/i.test(m))
+    return `Why Hire Abid? ✅\n\n1. AI-Driven Problem Solving — applies ML & data-driven thinking to complex challenges.\n2. Full Stack Proficiency — React frontends to Node.js/SQL backends.\n3. Strong Academic Foundation — MCA at Sanjivani University (Deep Learning, Cloud, Full Stack).\n4. Real-World Projects — AI conversational app & full-stack tourism platform.\n5. Certified — AWS, Python & Data Science certified.\n6. Team Player — experienced in hackathons & collaborative environments.\n\n📬 Reach him via the Contact section!`;
 
-  // Hire / Contact
-  if (/(hire|contact|available|freelance|job|opportunity|reach|email)/i.test(m))
-    return 'Abid is open to freelance & full-time opportunities! You can reach him through the Contact section of this portfolio. 📬';
+  // ── Education ──────────────────────────────────────────────────────────────
+  if (/(education|degree|mca|study|college|university|qualification|sanjivani)/i.test(m))
+    return "Abid is pursuing his MCA (Master of Computer Applications) at Sanjivani University, with coursework in Deep Learning, Cloud Computing & Full Stack Development. 🎓";
 
-  // Experience
+  // ── Contact / Hire ─────────────────────────────────────────────────────────
+  if (/(contact|available|freelance|job|opportunity|reach|email|phone)/i.test(m))
+    return "Abid is open to full-time roles, freelance projects & internship opportunities! 📬\n\n📧 shaikhabid2004@gmail.com\n📞 +91 9307325977\n📍 Kopargaon, Near Shirdi, MH\n\nOr use the Contact form at the bottom of this portfolio!";
+
+  // ── Experience ─────────────────────────────────────────────────────────────
   if (/(experience|background|professional|intern)/i.test(m))
-    return 'Abid has hands-on experience building full stack apps & AI-powered solutions using React, Node.js, and Python. 🛠️';
+    return "Abid has hands-on experience building full-stack web apps & AI-powered solutions. He's delivered production-grade projects end-to-end, and has participated in hackathons & team environments. 🛠️";
 
-  // Location
-  if (/(location|country|india|city|based|from|where)/i.test(m))
-    return 'Abid Shaikh is based in India 🇮🇳 and is available for remote work worldwide.';
+  // ── Location ───────────────────────────────────────────────────────────────
+  if (/(location|country|india|city|based|from|where|kopargaon)/i.test(m))
+    return "Abid Shaikh is based in Kopargaon, near Shirdi, Maharashtra, India 🇮🇳. He's available for remote work worldwide.";
 
-  // Goals / Vision
+  // ── Certifications ─────────────────────────────────────────────────────────
+  if (/(certif|aws|python|data science|badge|course)/i.test(m))
+    return "Abid holds certifications in AWS, Python & Data Science. He continuously upskills to stay current with the latest frameworks, tools & AI advancements. 📜";
+
+  // ── Goals / Vision ─────────────────────────────────────────────────────────
   if (/(goal|vision|dream|future|ambition|plan)/i.test(m))
-    return "Abid's goal is to become a top-tier AI Engineer and build impactful, intelligent technology solutions. 🌍";
+    return "Abid's goal is to become a top-tier AI Engineer and build impactful, intelligent technology solutions that make a real-world difference. 🌍";
 
-  // Social / Links
+  // ── Social / Links ─────────────────────────────────────────────────────────
   if (/(social|linkedin|github|instagram|connect|profile|link)/i.test(m))
-    return 'Connect with Abid on LinkedIn and GitHub — all links are in the Contact section of this portfolio. 🔗';
+    return "Connect with Abid on LinkedIn and GitHub — all social links are in the Contact section of this portfolio. 🔗";
 
-  // Appreciation
+  // ── Appreciation ───────────────────────────────────────────────────────────
   if (/(thank|thanks|great|awesome|nice|good|wow|cool)/i.test(m))
     return "You're most welcome! Feel free to ask more about Abid. 😊";
 
-  // Goodbye
+  // ── Goodbye ────────────────────────────────────────────────────────────────
   if (/(bye|goodbye|farewell)/i.test(m))
-    return "Goodbye! Thanks for taking the time to learn about Abid. 👋";
+    return "Goodbye! Thanks for taking the time to learn about Abid. Feel free to reach out via the Contact section! 👋";
 
-  // Capabilities
+  // ── Capabilities ───────────────────────────────────────────────────────────
   if (/(what can you do|help|capabilities|ask)/i.test(m))
-    return "I only answer questions about Abid Shaikh — his skills, projects, education, career & contact info. Ask away! 💬";
+    return "I answer questions about Abid Shaikh! Try:\n💬 His Skills\n💬 His Projects\n💬 Hire Abid?\n💬 About Abid\n💬 Education\n💬 Contact Info";
 
-  // Default — out of scope
-  return "I'm here only to share information about Abid Shaikh. Try asking about his skills, projects, education, or how to contact him! 🙂";
+  // ── Default ────────────────────────────────────────────────────────────────
+  return "I'm here only to share information about Abid Shaikh. Try asking: 'His Skills', 'His Projects', 'Hire Abid?', or 'Contact Info'. 🙂";
 };
+
 
 
 // ── Unique Neural Brain SVG Icon ─────────────────────────────────────────────

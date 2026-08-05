@@ -19,14 +19,6 @@ const projects = [
     live: '#',
     status: 'COMPLETED_SUCCESS'
   },
-  {
-    title: 'Hotel & Lodging Module',
-    description: 'Integrated accommodation management module for the Shirdi Tourism platform, enabling seamless stay planning across multiple lodging categories. Features an online registration workflow with real-time room availability for pilgrims and tourists.',
-    tech: ['AngularJS', 'Node.js', 'SQLDB'],
-    github: 'https://github.com/abidshaikh25pca-wq',
-    live: '#',
-    status: 'COMPLETED_SUCCESS'
-  }
 ];
 
 const Projects = () => {

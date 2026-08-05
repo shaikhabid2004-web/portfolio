@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaLock, FaPaperPlane } from 'react-icons/fa';
-
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -10,16 +10,30 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setStatus('sending');
-    
-    // Replace these with actual EmailJS keys when available
-    // emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', e.target, 'YOUR_PUBLIC_KEY')
-    
-    // Simulating secure transmission
-    setTimeout(() => {
-      setStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus('idle'), 3000);
-    }, 1500);
+
+    // EmailJS credentials from .env
+    const serviceID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    const templateParams = {
+      from_name:    formData.name,
+      from_email:   formData.email,
+      message:      formData.message,
+      to_email:     'shaikhabid2004@gmail.com',
+    };
+
+    emailjs.send(serviceID, templateID, templateParams, publicKey)
+      .then(() => {
+        setStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setStatus('idle'), 4000);
+      })
+      .catch((err) => {
+        console.error('EmailJS Error:', err);
+        setStatus('error');
+        setTimeout(() => setStatus('idle'), 4000);
+      });
   };
 
   return (
@@ -51,7 +65,7 @@ const Contact = () => {
             
             <div className="space-y-4 font-sans text-sm">
               <div className="flex items-center gap-4 text-gray-300">
-                <span className="text-[#6366F1]">&gt;</span> LOCATION: <span className="text-white">SHIRDI, MH</span>
+                <span className="text-[#6366F1]">&gt;</span> LOCATION: <span className="text-white">KOPARGAON, NEAR SHIRDI MH</span>
               </div>
               <div className="flex items-center gap-4 text-gray-300">
                 <span className="text-[#6366F1]">&gt;</span> EMAIL: <span className="text-white">shaikhabid2004@gmail.com</span>
@@ -115,11 +129,12 @@ const Contact = () => {
               <button 
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full py-4 bg-transparent border-2 border-[#3B82F6] text-[#3B82F6] hover:bg-[#3B82F6] hover:text-black transition-all duration-300 font-sans font-bold flex items-center justify-center gap-3 relative overflow-hidden group"
+                className="w-full py-4 bg-transparent border-2 border-[#3B82F6] text-[#3B82F6] hover:bg-[#3B82F6] hover:text-black transition-all duration-300 font-sans font-bold flex items-center justify-center gap-3 relative overflow-hidden group disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {status === 'idle' && <><FaPaperPlane /> SEND MESSAGE</>}
-                {status === 'sending' && <span className="animate-pulse">SENDING YOUR MESSAGE...</span>}
-                {status === 'success' && <span>MESSAGE SENT SUCCESSFULLY ✓</span>}
+                {status === 'idle'    && <><FaPaperPlane /> SEND MESSAGE</>}
+                {status === 'sending' && <span className="animate-pulse">⟳ TRANSMITTING...</span>}
+                {status === 'success' && <span className="text-green-400">✓ MESSAGE DELIVERED TO INBOX</span>}
+                {status === 'error'   && <span className="text-red-400">✗ TRANSMISSION FAILED — TRY AGAIN</span>}
                 
                 {/* Glitch effect on hover */}
                 <div className="absolute inset-0 bg-[#3B82F6] opacity-0 group-hover:opacity-20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
