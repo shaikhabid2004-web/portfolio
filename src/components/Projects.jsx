@@ -9,7 +9,7 @@ const projects = [
     tech: ['Deep Learning', 'TensorFlow', 'CNN', 'Python', 'OpenCV'],
     github: 'https://github.com/abidshaikh25pca-wq',
     live: '#',
-    report: 'https://drive.google.com/file/d/1ddUG8xGbtgJoTrpDmNruzWmuYxIAKqeJ/view?usp=drivesdk',
+    report: 'https://docs.google.com/document/d/1tNtoCJD2HJU18hnc9YR1nf4Qobmq0y9T/edit?usp=drivesdk&ouid=110421509796872018364&rtpof=true&sd=true',
     status: 'COMPLETED_SUCCESS'
   },
   {
@@ -34,6 +34,12 @@ const projects = [
 
 const getEmbedUrl = (url) => {
   if (!url || url === '#') return null;
+  // Google Docs: convert /edit to /preview
+  if (url.includes('docs.google.com/document')) {
+    const idMatch = url.match(/\/document\/d\/([^/]+)/);
+    if (idMatch) return `https://docs.google.com/document/d/${idMatch[1]}/preview`;
+  }
+  // Google Drive file
   if (url.includes('drive.google.com')) {
     return url.replace(/\/view(\?.*)?$/, '/preview').replace(/\/view\?.*$/, '/preview');
   }
