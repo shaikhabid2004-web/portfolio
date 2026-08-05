@@ -72,7 +72,7 @@ const Hero = () => {
             <a href="#projects" className="px-6 py-3 bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6] rounded hover:bg-[#3B82F6] hover:text-black transition-all duration-300 font-sans font-bold flex items-center gap-2 shadow-lg">
               View Projects
             </a>
-            <a href="/resume.pdf" target="_blank" className="px-6 py-3 glass text-white hover:border-[#6366F1] hover:text-[#6366F1] transition-all duration-300 font-sans flex items-center gap-2 rounded">
+            <a href="https://drive.google.com/file/d/1ddUG8xGbtgJoTrpDmNruzWmuYxIAKqeJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" className="px-6 py-3 glass text-white hover:border-[#6366F1] hover:text-[#6366F1] transition-all duration-300 font-sans flex items-center gap-2 rounded">
               <FaDownload /> Resume
             </a>
             <a href="#contact" className="px-6 py-3 glass text-white hover:border-[#14B8A6] hover:text-[#14B8A6] transition-all duration-300 font-sans flex items-center gap-2 rounded">

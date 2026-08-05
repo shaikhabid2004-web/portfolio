@@ -26,7 +26,7 @@ const Footer = () => {
           <a href="#contact" className="w-10 h-10 rounded bg-gray-900 border border-gray-700 flex items-center justify-center text-gray-400 hover:text-[#14B8A6] hover:border-[#14B8A6] transition-all duration-300">
             <FaEnvelope size={20} />
           </a>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded bg-gray-900 border border-gray-700 flex items-center justify-center text-gray-400 hover:text-white hover:border-white transition-all duration-300">
+          <a href="https://drive.google.com/file/d/1ddUG8xGbtgJoTrpDmNruzWmuYxIAKqeJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded bg-gray-900 border border-gray-700 flex items-center justify-center text-gray-400 hover:text-white hover:border-white transition-all duration-300" title="View Resume">
             <FaFileDownload size={20} />
           </a>
         </div>
