@@ -17,9 +17,9 @@ MISSION: Building intelligent, scalable applications at the intersection of AI a
   skills: `> HTML5 | CSS3 | JavaScript | React | AngularJS
 > Python | Node.js | SQL | C
 > TensorFlow | PyTorch | REST APIs | Git`,
-  projects: `> PROJECT_01: Boansense AI – Gemini-powered conversational AI platform
-> PROJECT_02: Shirdi Tourism Management System – Full-stack pilgrim portal
-> PROJECT_03: Hotel & Lodging Module – Accommodation booking integration`,
+  projects: `> PROJECT_01: Pneumonia Detection from Chest X-Ray Images – Deep Learning CNN model for medical diagnostic classification
+> PROJECT_02: Boansense AI – Gemini-powered conversational AI platform
+> PROJECT_03: Shirdi Tourism Management System – Full-stack pilgrim portal with smart queue management`,
   contact: `Reach out at:
 Phone:    +91 9307325977
 Email:    shaikhabid2004@gmail.com

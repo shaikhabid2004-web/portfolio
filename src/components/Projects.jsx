@@ -4,6 +4,14 @@ import { FaGithub, FaExternalLinkAlt, FaFolder } from 'react-icons/fa';
 
 const projects = [
   {
+    title: 'Pneumonia Detection from Chest X-Ray Images',
+    description: 'A Deep Learning computer vision system engineered to analyze chest X-ray scans and detect pneumonia with high diagnostic accuracy. Built using Convolutional Neural Networks (CNN), TensorFlow/Keras, Python, and OpenCV for medical image preprocessing.',
+    tech: ['Deep Learning', 'TensorFlow', 'CNN', 'Python', 'OpenCV'],
+    github: 'https://github.com/abidshaikh25pca-wq',
+    live: '#',
+    status: 'COMPLETED_SUCCESS'
+  },
+  {
     title: 'Boansense AI',
     description: 'An AI-powered conversational platform that delivers intelligent, context-aware responses using Google Gemini. Built with React, Node.js, and integrated generative AI APIs to enhance productivity and user experience.',
     tech: ['React', 'AI', 'Node.js'],
