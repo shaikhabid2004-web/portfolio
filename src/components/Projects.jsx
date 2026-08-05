@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaFolder } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaFolder, FaFileAlt } from 'react-icons/fa';
 
 const projects = [
   {
@@ -9,6 +9,7 @@ const projects = [
     tech: ['Deep Learning', 'TensorFlow', 'CNN', 'Python', 'OpenCV'],
     github: 'https://github.com/abidshaikh25pca-wq',
     live: '#',
+    report: 'https://drive.google.com/file/d/1ddUG8xGbtgJoTrpDmNruzWmuYxIAKqeJ/view?usp=drivesdk',
     status: 'COMPLETED_SUCCESS'
   },
   {
@@ -17,6 +18,7 @@ const projects = [
     tech: ['React', 'AI', 'Node.js'],
     github: 'https://github.com/abidshaikh25pca-wq',
     live: '#',
+    report: '#',
     status: 'COMPLETED_SUCCESS'
   },
   {
@@ -25,6 +27,7 @@ const projects = [
     tech: ['HTML', 'CSS', 'JavaScript', 'AngularJS', 'SQL'],
     github: 'https://github.com/abidshaikh25pca-wq',
     live: '#',
+    report: '#',
     status: 'COMPLETED_SUCCESS'
   },
 ];
@@ -77,12 +80,19 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  <div className="flex gap-4 border-t border-gray-800 pt-4">
-                    <a href={project.github} className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
-                      <FaGithub size={20} /> <span className="font-sans text-sm">Source</span>
+                  <div className="flex flex-wrap items-center gap-3 border-t border-gray-800 pt-4 text-gray-400 font-sans text-sm">
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+                      <FaGithub size={18} /> <span>Source</span>
                     </a>
-                    <a href={project.live} className="flex items-center gap-2 text-gray-400 hover:text-[#3B82F6] transition-colors ml-auto">
-                      <FaExternalLinkAlt size={18} /> <span className="font-sans text-sm">Deploy</span>
+
+                    {project.report && (
+                      <a href={project.report} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#14B8A6] hover:text-white transition-colors bg-[#14B8A6]/10 px-2.5 py-1 rounded border border-[#14B8A6]/30 hover:border-[#14B8A6]">
+                        <FaFileAlt size={14} /> <span>Report Paper</span>
+                      </a>
+                    )}
+
+                    <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#3B82F6] transition-colors ml-auto">
+                      <FaExternalLinkAlt size={16} /> <span>Deploy</span>
                     </a>
                   </div>
                 </div>
