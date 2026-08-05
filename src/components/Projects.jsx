@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaFolder, FaFileAlt } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaGithub, FaExternalLinkAlt, FaFolder, FaFileAlt, FaTimes, FaExpand } from 'react-icons/fa';
 
 const projects = [
   {
@@ -32,7 +32,17 @@ const projects = [
   },
 ];
 
+const getEmbedUrl = (url) => {
+  if (!url || url === '#') return null;
+  if (url.includes('drive.google.com')) {
+    return url.replace(/\/view(\?.*)?$/, '/preview').replace(/\/view\?.*$/, '/preview');
+  }
+  return url;
+};
+
 const Projects = () => {
+  const [activeModalDoc, setActiveModalDoc] = useState(null);
+
   return (
     <section id="projects" className="py-20 relative border-t border-[#3B82F6]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,9 +96,13 @@ const Projects = () => {
                     </a>
 
                     {project.report && (
-                      <a href={project.report} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#14B8A6] hover:text-white transition-colors bg-[#14B8A6]/10 px-2.5 py-1 rounded border border-[#14B8A6]/30 hover:border-[#14B8A6]">
+                      <button
+                        type="button"
+                        onClick={() => setActiveModalDoc({ title: project.title, url: project.report })}
+                        className="flex items-center gap-2 text-[#14B8A6] hover:text-white transition-all duration-300 bg-[#14B8A6]/10 hover:bg-[#14B8A6] px-3 py-1.5 rounded border border-[#14B8A6]/40 hover:border-[#14B8A6] shadow-md hover:shadow-[#14B8A6]/20 cursor-pointer"
+                      >
                         <FaFileAlt size={14} /> <span>Report Paper</span>
-                      </a>
+                      </button>
                     )}
 
                     <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#3B82F6] transition-colors ml-auto">
@@ -107,6 +121,78 @@ const Projects = () => {
           ))}
         </div>
       </div>
+
+      {/* Embedded Document Viewer Modal */}
+      <AnimatePresence>
+        {activeModalDoc && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            onClick={() => setActiveModalDoc(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="bg-gray-900 border border-[#3B82F6]/40 rounded-xl w-full max-w-5xl h-[85vh] flex flex-col shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="bg-black/90 px-6 py-4 border-b border-gray-800 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <FaFileAlt className="text-[#14B8A6] text-xl" />
+                  <div>
+                    <h4 className="text-white font-bold text-lg leading-tight">{activeModalDoc.title}</h4>
+                    <p className="text-xs text-gray-400 font-sans">Project Report & Documentation Viewer</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  {activeModalDoc.url && activeModalDoc.url !== '#' && (
+                    <a
+                      href={activeModalDoc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-xs text-[#3B82F6] hover:text-white bg-[#3B82F6]/10 hover:bg-[#3B82F6] px-3 py-1.5 rounded border border-[#3B82F6]/40 transition-colors"
+                      title="Open in new tab"
+                    >
+                      <FaExpand size={12} /> Full Window
+                    </a>
+                  )}
+                  <button
+                    onClick={() => setActiveModalDoc(null)}
+                    className="text-gray-400 hover:text-white p-2 rounded-lg hover:bg-gray-800 transition-colors cursor-pointer"
+                  >
+                    <FaTimes size={18} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Modal Body / Iframe Embed */}
+              <div className="flex-1 bg-black relative">
+                {getEmbedUrl(activeModalDoc.url) ? (
+                  <iframe
+                    src={getEmbedUrl(activeModalDoc.url)}
+                    title={activeModalDoc.title}
+                    className="w-full h-full border-0"
+                    allow="autoplay"
+                  ></iframe>
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 text-gray-400 font-sans">
+                    <FaFileAlt size={48} className="text-gray-600 mb-4 animate-pulse" />
+                    <p className="text-lg font-bold text-white mb-2">Report Paper Not Uploaded Yet</p>
+                    <p className="text-sm max-w-md text-gray-400">
+                      The document for this project will be attached here soon. Check back later or contact the author.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
