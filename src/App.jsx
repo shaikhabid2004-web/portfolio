@@ -27,6 +27,13 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Scroll to top when boot sequence completes
+  useEffect(() => {
+    if (!booting) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+  }, [booting]);
+
   return (
     <>
       <AnimatePresence>
