@@ -140,8 +140,10 @@ const MiniChatBot = () => {
   const inputRef  = useRef(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, typing]);
+    if (isOpen) {
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, typing, isOpen]);
 
   useEffect(() => {
     if (isOpen) {

@@ -34,8 +34,13 @@ const Terminal = () => {
   ]);
   const [input, setInput] = useState('');
   const bottomRef = useRef(null);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [history]);
 

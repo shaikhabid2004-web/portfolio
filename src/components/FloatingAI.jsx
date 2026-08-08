@@ -171,7 +171,7 @@ const FloatingAI = () => {
   const logRef = useRef(null);
 
   useEffect(() => { modeRef.current = mode; }, [mode]);
-  useEffect(() => { logRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [history]);
+  useEffect(() => { if (history.length > 0) { logRef.current?.scrollIntoView({ behavior: 'smooth' }); } }, [history]);
 
   useEffect(() => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
