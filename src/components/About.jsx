@@ -9,7 +9,7 @@ const About = () => {
         
         <div className="mb-12 flex items-center gap-4">
           <h2 className="text-3xl md:text-4xl font-bold font-sans tracking-widest text-white">
-            <span className="text-[#3B82F6]">01.</span> ABOUT ME
+            <span className="text-[#3B82F6]">03.</span> ABOUT ME
           </h2>
           <div className="h-[1px] flex-1 bg-gradient-to-r from-[#3B82F6]/50 to-transparent"></div>
         </div>
@@ -31,16 +31,16 @@ const About = () => {
               </div>
               <div>
                 <h3 className="text-2xl font-bold font-sans text-white">Abid Shaikh</h3>
-                <p className="text-[#6366F1] font-sans text-sm">AI Engineer & Full Stack Developer</p>
+                <p className="text-[#6366F1] font-sans text-sm">AI/ML Fresher · MCA Final-Year Student</p>
               </div>
             </div>
 
             <div className="space-y-4 text-gray-300 font-sans leading-relaxed">
               <p>
-                As an <strong className="text-white">AI Engineer</strong> and MCA student at Sanjivani University, I am passionate about building intelligent, scalable software systems. My journey is driven by curiosity for artificial intelligence, deep learning, and data-driven problem solving that creates real-world impact.
+                As an <strong className="text-white">AI/ML fresher</strong> and MCA final-year student at Sanjivani University, I am passionate about building intelligent, scalable software systems. My journey is driven by curiosity for artificial intelligence, deep learning, and data-driven problem solving that creates real-world impact.
               </p>
               <p>
-                I specialize in Python, TensorFlow, PyTorch, and modern full-stack technologies including React and Node.js. Whether it's developing ML models, building production web applications, or collaborating on innovative hackathon projects, I bring a strong focus on clean architecture, performance, and continuous learning.
+                I specialize in Python, TensorFlow, PyTorch, and modern full-stack technologies including React and Node.js. Whether it's developing ML models, building web applications, or collaborating on innovative hackathon projects, I bring a strong focus on clean architecture, performance, and continuous learning.
               </p>
             </div>
 

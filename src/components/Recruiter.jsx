@@ -3,12 +3,12 @@ import { motion } from 'framer-motion';
 import { FaCheckSquare } from 'react-icons/fa';
 
 const reasons = [
-  { title: "AI-Driven Problem Solving", desc: "Applies machine learning and data-driven thinking to tackle complex challenges, identifying optimal solutions with measurable outcomes." },
-  { title: "Full Stack Proficiency", desc: "Skilled in building end-to-end web applications — from responsive React frontends to Node.js/SQL backends — with a focus on clean architecture." },
+  { title: "AI/ML & Computer Vision", desc: "Hands-on with Python, PyTorch, CNNs, medical image preprocessing, and model evaluation (recall, precision, ROC AUC) through BoneSense AI and a pneumonia X-ray classification project." },
+  { title: "Full-Stack Skills", desc: "Can build end-to-end web applications — React frontends, Flask/Node.js backends, and SQL databases — so ML models can be shipped as usable demos, not just notebooks." },
   { title: "Strong Academic Foundation", desc: "Pursuing MCA at Sanjivani University with coursework in Deep Learning, Cloud Computing, and Full Stack Development, reinforcing practical skills with theory." },
-  { title: "Real-World Project Experience", desc: "Delivered production-grade projects including an AI voice assistant and a full-stack tourism platform, demonstrating end-to-end ownership and execution." },
-  { title: "Continuous Learner", desc: "Certified in AWS, Python, and Data Science with a consistent drive to stay current with the latest frameworks, tools, and AI advancements." },
-  { title: "Collaborative & Communicative", desc: "Experienced in team-based environments and hackathons, with the ability to articulate technical concepts clearly to diverse stakeholders." }
+  { title: "Flagship AI Project — BoneSense AI", desc: "Built an end-to-end fracture-screening research prototype: FracAtlas data pipeline (3,941 images), ResNet-18 with CBAM and inter-bone relational attention in PyTorch, Grad-CAM heatmaps, and a Flask dashboard. On 432 held-out X-rays it flagged 45 of 61 fractures (73.77% recall, ROC AUC 0.862). Educational prototype, not clinically validated — results reported honestly, including limitations." },
+  { title: "Continuous Learner", desc: "Actively learning through certifications and courses in AWS, Python, and data science, and applying each topic in a project rather than only collecting certificates." },
+  { title: "Honest, Clear Communication", desc: "Presents project results with real metrics and limitations, and can explain technical work in simple language to professors, recruiters, and non-technical stakeholders." }
 ];
 
 const Recruiter = () => {

@@ -4,12 +4,10 @@ import { FaShieldAlt, FaBars, FaTimes } from 'react-icons/fa';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Dashboard', href: '#dashboard' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Terminal', href: '#terminal' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'About', href: '#about' },
+  { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 

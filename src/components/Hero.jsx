@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Typewriter } from 'react-simple-typewriter';
-import { FaDownload, FaEnvelope } from 'react-icons/fa';
+import { FaDownload, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const Hero = () => {
   return (
@@ -44,7 +44,7 @@ const Hero = () => {
           >
             <span>&gt; </span>
             <Typewriter
-              words={['AI Engineer', 'Full Stack Developer', 'Machine Learning Specialist', 'MCA Graduate (2027)']}
+              words={['AI/ML Engineer (Fresher)', 'Computer Vision Developer', 'MCA Final-Year Student', 'Python & PyTorch Developer']}
               loop={true}
               cursor
               cursorStyle="_"
@@ -60,7 +60,7 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.7 }}
             className="text-gray-400 max-w-lg mb-10 text-lg leading-relaxed mx-auto md:mx-0"
           >
-            MCA student & AI Engineer passionate about building scalable, intelligent systems. Proficient in Full Stack Development, Machine Learning, and Cloud Technologies — turning ideas into real-world impact.
+            AI/ML fresher and MCA final-year student at Sanjivani University. I built BoneSense AI, a fracture-screening research prototype (ResNet-18 + CBAM attention, PyTorch, Flask) evaluated on 432 held-out X-rays — 73.77% recall, ROC AUC 0.862. I am looking for AI/ML Engineer and internship opportunities.
           </motion.p>
 
           <motion.div
@@ -77,6 +77,12 @@ const Hero = () => {
             </a>
             <a href="#contact" className="px-6 py-3 glass text-white hover:border-[#14B8A6] hover:text-[#14B8A6] transition-all duration-300 font-sans flex items-center gap-2 rounded">
               <FaEnvelope /> Contact Me
+            </a>
+            <a href="https://github.com/shaikhabid2004-web" target="_blank" rel="noopener noreferrer" className="px-6 py-3 glass text-white hover:border-[#3B82F6] hover:text-[#3B82F6] transition-all duration-300 font-sans flex items-center gap-2 rounded">
+              <FaGithub /> GitHub
+            </a>
+            <a href="https://linkedin.com/in/abid-shaikh-7b3729189" target="_blank" rel="noopener noreferrer" className="px-6 py-3 glass text-white hover:border-[#6366F1] hover:text-[#6366F1] transition-all duration-300 font-sans flex items-center gap-2 rounded">
+              <FaLinkedin /> LinkedIn
             </a>
           </motion.div>
         </div>

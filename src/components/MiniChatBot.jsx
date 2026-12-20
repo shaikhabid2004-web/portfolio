@@ -7,27 +7,38 @@ const getBotResponse = (msg) => {
 
   // ── Greetings ─────────────────────────────────────────────────────────────
   if (/^(hi|hello|hey|howdy|jarvis|good\s*(morning|evening|night|afternoon))/i.test(m))
-    return "Hello! I'm J.A.R.V.I.S 🤖 — Abid Shaikh's personal AI assistant. Ask me about his skills, projects, or how to hire him!";
+    return "Hello! I'm Abid Shaikh's portfolio assistant. Ask me about his skills, projects, or how to hire him!";
 
   // ── About the bot ──────────────────────────────────────────────────────────
   if (/(who are you|what are you|your name|introduce yourself)/i.test(m))
-    return "I'm J.A.R.V.I.S — Just A Rather Very Intelligent System, built exclusively for Abid Shaikh's portfolio. I only answer questions about Abid. 🤖";
+    return "I'm a simple assistant built for Abid Shaikh's portfolio. I answer questions about Abid's skills and projects.";
 
   // ── About Abid ─────────────────────────────────────────────────────────────
   if (/(who is abid|about abid|tell.*abid|abid shaikh)/i.test(m))
-    return "Abid Shaikh is an MCA student, Full Stack Developer & AI Engineer based in Kopargaon, near Shirdi, Maharashtra 🇮🇳. He builds powerful web apps and AI-driven solutions, and is actively looking for full-time roles, freelance projects & internships.";
+    return "Abid Shaikh is an AI/ML fresher and MCA final-year student at Sanjivani University, based in Kopargaon, near Shirdi, Maharashtra. He is looking for AI/ML Engineer roles and internships.";
 
   // ── His Skills ─────────────────────────────────────────────────────────────
   if (/(his skill|skill|tech|stack|technolog|language|framework|know|expertise)/i.test(m))
-    return `Abid's Technical Skills 💻:\n\n🔹 HTML5 — 90%\n🔹 CSS3 / Bootstrap — 85%\n🔹 JavaScript (ES6+) — 85%\n🔹 AngularJS — 80%\n🔹 Python — 75%\n🔹 Node.js — 70%\n🔹 SQL & Databases — 80%\n🔹 REST APIs — 85%\n🔹 Git & GitHub — 85%\n🔹 Responsive Design — 90%`;
+    return `Abid's Technical Skills:
+
+AI/ML: Python, PyTorch, Machine Learning, Computer Vision, TensorFlow/Keras, OpenCV
+Backend: Flask, Node.js, REST APIs, SQL
+Frontend: React, JavaScript, HTML5, CSS3
+Tools: Git & GitHub`;
 
   // ── His Projects ───────────────────────────────────────────────────────────
   if (/(his project|project|portfolio|built|created|made|work)/i.test(m))
-    return `Abid's Projects 🚀:\n\n1️⃣ Boansense AI — An AI-powered conversational platform using Google Gemini API. Built with React & Node.js for intelligent, context-aware responses.\n\n2️⃣ Shirdi Tourism Management System — A full-stack tourism platform with tourist & pilgrim registration, darshan booking, smart queue system with token/time-slot scheduling. Tech: HTML, CSS, JS, AngularJS, SQL.`;
+    return `Abid's Projects:
 
-  // ── Boansense ──────────────────────────────────────────────────────────────
-  if (/(boansense)/i.test(m))
-    return "Boansense AI is Abid's flagship AI project — an intelligent conversational platform powered by Google Gemini API. Built with React & Node.js, it delivers context-aware responses to boost productivity. 🧠";
+1. BoneSense AI — fracture-screening research prototype (ResNet-18 + CBAM, PyTorch, Flask). 73.77% recall, ROC AUC 0.862 on 432 held-out X-rays. GitHub: github.com/shaikhabid2004-web/Ai-Fracture-Detection
+
+2. Pneumonia Detection from Chest X-Rays — CNN with TensorFlow/Keras and OpenCV.
+
+3. Shirdi Tourism Management System — full-stack platform with darshan booking and queue scheduling.`;
+
+  // ── BoneSense ──────────────────────────────────────────────────────────────
+  if (/(bonesense|boansense|fracture)/i.test(m))
+    return "BoneSense AI is Abid's MCA final-year project: an educational fracture-screening research prototype using ResNet-18 with CBAM and inter-bone relational attention on 3,941 FracAtlas images, with a Flask dashboard showing heatmaps and ROI. On 432 held-out images: 45/61 fractures flagged, 73.77% recall, ROC AUC 0.862. Not clinically validated.";
 
   // ── Shirdi Tourism ─────────────────────────────────────────────────────────
   if (/(shirdi|tourism|darshan|pilgrim)/i.test(m))
@@ -35,7 +46,7 @@ const getBotResponse = (msg) => {
 
   // ── Hire Abid ──────────────────────────────────────────────────────────────
   if (/(hire abid|hire me|why hire|recruit|should.*hire|reason.*hire)/i.test(m))
-    return `Why Hire Abid? ✅\n\n1. AI-Driven Problem Solving — applies ML & data-driven thinking to complex challenges.\n2. Full Stack Proficiency — React frontends to Node.js/SQL backends.\n3. Strong Academic Foundation — MCA at Sanjivani University (Deep Learning, Cloud, Full Stack).\n4. Real-World Projects — AI conversational app & full-stack tourism platform.\n5. Certified — AWS, Python & Data Science certified.\n6. Team Player — experienced in hackathons & collaborative environments.\n\n📬 Reach him via the Contact section!`;
+    return `Why Hire Abid? ✅\n\n1. AI-Driven Problem Solving — applies ML & data-driven thinking to complex challenges.\n2. Full Stack Proficiency — React frontends to Node.js/SQL backends.\n3. Strong Academic Foundation — MCA at Sanjivani University (Deep Learning, Cloud, Full Stack).\n4. Flagship Project — BoneSense AI fracture-screening prototype with honest held-out metrics.\n5. Certified — AWS, Python & Data Science certified.\n6. Team Player — experienced in hackathons & collaborative environments.\n\n📬 Reach him via the Contact section!`;
 
   // ── Education ──────────────────────────────────────────────────────────────
   if (/(education|degree|mca|study|college|university|qualification|sanjivani)/i.test(m))
@@ -43,11 +54,11 @@ const getBotResponse = (msg) => {
 
   // ── Contact / Hire ─────────────────────────────────────────────────────────
   if (/(contact|available|freelance|job|opportunity|reach|email|phone)/i.test(m))
-    return "Abid is open to full-time roles, freelance projects & internship opportunities! 📬\n\n📧 shaikhabid2004@gmail.com\n📞 +91 9307325977\n📍 Kopargaon, Near Shirdi, MH\n\nOr use the Contact form at the bottom of this portfolio!";
+    return "Abid is open to AI/ML Engineer roles and internship opportunities! 📬\n\n📧 shaikhabid2004@gmail.com\n📞 +91 9307325977\n📍 Kopargaon, Near Shirdi, MH\n\nOr use the Contact form at the bottom of this portfolio!";
 
   // ── Experience ─────────────────────────────────────────────────────────────
   if (/(experience|background|professional|intern)/i.test(m))
-    return "Abid has hands-on experience building full-stack web apps & AI-powered solutions. He's delivered production-grade projects end-to-end, and has participated in hackathons & team environments. 🛠️";
+    return "Abid has hands-on experience building full-stack web apps & AI-powered solutions. He has built end-to-end projects including BoneSense AI, and has participated in hackathons & team environments. 🛠️";
 
   // ── Location ───────────────────────────────────────────────────────────────
   if (/(location|country|india|city|based|from|where|kopargaon)/i.test(m))
@@ -59,11 +70,11 @@ const getBotResponse = (msg) => {
 
   // ── Goals / Vision ─────────────────────────────────────────────────────────
   if (/(goal|vision|dream|future|ambition|plan)/i.test(m))
-    return "Abid's goal is to become a top-tier AI Engineer and build impactful, intelligent technology solutions that make a real-world difference. 🌍";
+    return "Abid's goal is to grow as an AI/ML Engineer and build impactful, intelligent technology solutions that make a real-world difference. 🌍";
 
   // ── Social / Links ─────────────────────────────────────────────────────────
   if (/(social|linkedin|github|instagram|connect|profile|link)/i.test(m))
-    return "Connect with Abid on LinkedIn and GitHub — all social links are in the Contact section of this portfolio. 🔗";
+    return "GitHub: github.com/shaikhabid2004-web\nLinkedIn: linkedin.com/in/abid-shaikh-7b3729189\nEmail: shaikhabid2004@gmail.com";
 
   // ── Appreciation ───────────────────────────────────────────────────────────
   if (/(thank|thanks|great|awesome|nice|good|wow|cool)/i.test(m))
@@ -131,7 +142,7 @@ const QUICK_REPLIES = ['About Abid', 'His Skills', 'His Projects', 'Education', 
 const MiniChatBot = () => {
   const [isOpen,   setIsOpen]   = useState(false);
   const [messages, setMessages] = useState([
-    { id: 0, from: 'bot', text: "Hi! I'm J.A.R.V.I.S 🤖 I only answer questions about Abid Shaikh. Ask me about his skills, projects, or how to hire him!" }
+    { id: 0, from: 'bot', text: "Hi! I'm Abid's portfolio assistant. I answer questions about Abid Shaikh. Ask me about his skills, projects, or how to hire him!" }
   ]);
   const [input,    setInput]    = useState('');
   const [typing,   setTyping]   = useState(false);
@@ -209,7 +220,7 @@ const MiniChatBot = () => {
                 </motion.div>
                 <div>
                   <div style={{ color:'#22d3ee', fontSize:'11px', fontFamily:'monospace', fontWeight:700, letterSpacing:'0.12em' }}>
-                    J.A.R.V.I.S
+                    Portfolio Assistant
                   </div>
                   <div style={{ display:'flex', alignItems:'center', gap:'4px', marginTop:'1px' }}>
                     <motion.span

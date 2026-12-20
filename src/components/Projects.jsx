@@ -4,31 +4,31 @@ import { FaGithub, FaExternalLinkAlt, FaFolder, FaFileAlt, FaTimes, FaExpand } f
 
 const projects = [
   {
-    title: 'Pneumonia Detection from Chest X-Ray Images',
-    description: 'A Deep Learning computer vision system engineered to analyze chest X-ray scans and detect pneumonia with high diagnostic accuracy. Built using Convolutional Neural Networks (CNN), TensorFlow/Keras, Python, and OpenCV for medical image preprocessing.',
-    tech: ['Deep Learning', 'TensorFlow', 'CNN', 'Python', 'OpenCV'],
-    github: 'https://github.com/abidshaikh25pca-wq',
-    live: '#',
-    report: 'https://docs.google.com/document/d/1tNtoCJD2HJU18hnc9YR1nf4Qobmq0y9T/edit?usp=drivesdk&ouid=110421509796872018364&rtpof=true&sd=true',
-    status: 'COMPLETED_SUCCESS'
+    title: 'BoneSense AI — Fracture Screening Prototype',
+    description: 'My MCA final-year project: an educational fracture-screening research prototype for X-rays. ResNet-18 with CBAM and inter-bone relational attention (PyTorch), trained on 3,941 unique FracAtlas images, with a Flask dashboard showing fracture score, body region, Grad-CAM heatmap and approximate ROI. On 432 held-out images it flagged 45 of 61 fractures — 73.77% recall, 46.88% precision, ROC AUC 0.862. Research prototype only; not clinically validated.',
+    tech: ['Python', 'PyTorch', 'ResNet-18', 'CBAM Attention', 'Computer Vision', 'Flask'],
+    github: 'https://github.com/shaikhabid2004-web/Ai-Fracture-Detection',
+    live: null,
+    report: null,
+    status: 'FLAGSHIP_PROJECT'
   },
   {
-    title: 'Boansense AI',
-    description: 'An AI-powered conversational platform that delivers intelligent, context-aware responses using Google Gemini. Built with React, Node.js, and integrated generative AI APIs to enhance productivity and user experience.',
-    tech: ['React', 'AI', 'Node.js'],
-    github: 'https://github.com/abidshaikh25pca-wq',
-    live: '#',
-    report: '#',
-    status: 'COMPLETED_SUCCESS'
+    title: 'Pneumonia Detection from Chest X-Ray Images',
+    description: 'A deep-learning computer-vision project that classifies chest X-ray scans for pneumonia using a Convolutional Neural Network (TensorFlow/Keras) with Python and OpenCV image preprocessing. Built as a learning project in medical image classification.',
+    tech: ['Deep Learning', 'TensorFlow', 'CNN', 'Python', 'OpenCV'],
+    github: 'https://github.com/shaikhabid2004-web',
+    live: null,
+    report: 'https://docs.google.com/document/d/1tNtoCJD2HJU18hnc9YR1nf4Qobmq0y9T/edit?usp=drivesdk&ouid=110421509796872018364&rtpof=true&sd=true',
+    status: 'COMPLETED'
   },
   {
     title: 'Shirdi Tourism Management System',
-    description: 'A comprehensive full-stack tourism platform for Shirdi featuring tourist & pilgrim registration, darshan booking, and accommodation management. Includes a smart Queue System with token/time-slot-based scheduling to minimize wait times and improve pilgrim experience.',
+    description: 'A full-stack tourism platform for Shirdi featuring tourist and pilgrim registration, darshan booking, and accommodation management, with a queue system using token and time-slot scheduling to reduce wait times.',
     tech: ['HTML', 'CSS', 'JavaScript', 'AngularJS', 'SQL'],
-    github: 'https://github.com/abidshaikh25pca-wq',
-    live: '#',
-    report: '#',
-    status: 'COMPLETED_SUCCESS'
+    github: 'https://github.com/shaikhabid2004-web',
+    live: null,
+    report: null,
+    status: 'COMPLETED'
   },
 ];
 
@@ -55,7 +55,7 @@ const Projects = () => {
         
         <div className="mb-12 flex items-center gap-4">
           <h2 className="text-3xl md:text-4xl font-bold font-sans tracking-widest text-white">
-            <span className="text-[#3B82F6]">05.</span> PROJECTS
+            <span className="text-[#3B82F6]">01.</span> PROJECTS
           </h2>
           <div className="h-[1px] flex-1 bg-gradient-to-r from-[#3B82F6]/50 to-transparent"></div>
         </div>
@@ -74,7 +74,7 @@ const Projects = () => {
               <div className="bg-black/60 border-b border-[#3B82F6]/30 p-3 flex justify-between items-center font-sans text-xs">
                 <div className="flex items-center gap-2 text-gray-400">
                   <FaFolder className="text-[#3B82F6]" />
-                  <span>FILE_REF_{idx + 1}00</span>
+                  <span>PROJECT_{idx + 1}</span>
                 </div>
                 <div className="text-[#6366F1]">{project.status}</div>
               </div>
@@ -111,9 +111,11 @@ const Projects = () => {
                       </button>
                     )}
 
-                    <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#3B82F6] transition-colors ml-auto">
-                      <FaExternalLinkAlt size={16} /> <span>Deploy</span>
-                    </a>
+                    {project.live && (
+                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#3B82F6] transition-colors ml-auto">
+                        <FaExternalLinkAlt size={16} /> <span>Live Demo</span>
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

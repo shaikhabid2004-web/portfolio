@@ -17,7 +17,7 @@ const Footer = () => {
         </div>
 
         <div className="flex gap-4">
-          <a href="https://github.com/abidshaikh25pca-wq" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded bg-gray-900 border border-gray-700 flex items-center justify-center text-gray-400 hover:text-[#3B82F6] hover:border-[#3B82F6] transition-all duration-300">
+          <a href="https://github.com/shaikhabid2004-web" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded bg-gray-900 border border-gray-700 flex items-center justify-center text-gray-400 hover:text-[#3B82F6] hover:border-[#3B82F6] transition-all duration-300">
             <FaGithub size={20} />
           </a>
           <a href="https://linkedin.com/in/abid-shaikh-7b3729189" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded bg-gray-900 border border-gray-700 flex items-center justify-center text-gray-400 hover:text-[#6366F1] hover:border-[#6366F1] transition-all duration-300">
