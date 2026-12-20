@@ -8,7 +8,7 @@ const projects = [
     description: 'My MCA final-year project: an educational fracture-screening research prototype for X-rays. ResNet-18 with CBAM and inter-bone relational attention (PyTorch), trained on 3,941 unique FracAtlas images, with a Flask dashboard showing fracture score, body region, Grad-CAM heatmap and approximate ROI. On 432 held-out images it flagged 45 of 61 fractures — 73.77% recall, 46.88% precision, ROC AUC 0.862. Research prototype only; not clinically validated.',
     tech: ['Python', 'PyTorch', 'ResNet-18', 'CBAM Attention', 'Computer Vision', 'Flask'],
     github: 'https://github.com/shaikhabid2004-web/Ai-Fracture-Detection',
-    live: null,
+    live: 'https://bonesense-fracture-ai.onrender.com/',
     report: null,
     status: 'FLAGSHIP_PROJECT'
   },
